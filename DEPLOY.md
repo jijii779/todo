@@ -74,7 +74,39 @@ git push -u origin main
 5. **Save** 클릭
 6. 약 1-2분 후 배포 완료
 
-### Step 4: 접속 확인
+### Step 4: 소셜 로그인 설정 (Google, GitHub)
+
+Supabase Dashboard > Authentication > Providers:
+
+#### Google OAuth 설정
+1. **Google** provider 클릭
+2. Enable 토글 활성화
+3. Google Cloud Console에서:
+   - 프로젝트 생성
+   - OAuth 2.0 클라이언트 ID 생성
+   - 승인된 리디렉션 URI 추가:
+     ```
+     https://[YOUR-PROJECT-REF].supabase.co/auth/v1/callback
+     https://jijii779.github.io/todo/
+     ```
+4. Client ID와 Client Secret을 Supabase에 입력
+5. Save
+
+#### GitHub OAuth 설정
+1. **GitHub** provider 클릭
+2. Enable 토글 활성화
+3. GitHub Settings > Developer settings > OAuth Apps:
+   - New OAuth App 생성
+   - Authorization callback URL:
+     ```
+     https://[YOUR-PROJECT-REF].supabase.co/auth/v1/callback
+     ```
+4. Client ID와 Client Secret을 Supabase에 입력
+5. Save
+
+> ⚠️ **중요**: 소셜 로그인 없이 이메일/비밀번호만 사용하려면 이 단계를 건너뛰어도 됩니다.
+
+### Step 5: 접속 확인
 
 ```
 https://jijii779.github.io/todo/

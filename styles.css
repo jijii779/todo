@@ -216,6 +216,86 @@ button {
   flex-wrap: wrap;
 }
 
+.auth-divider {
+  position: relative;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 30px);
+  height: 1px;
+  background: rgba(173, 193, 255, 0.2);
+}
+
+.auth-divider::before {
+  left: 0;
+}
+
+.auth-divider::after {
+  right: 0;
+}
+
+.auth-divider span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 0 10px;
+  background: var(--panel);
+}
+
+.social-login {
+  display: grid;
+  gap: 10px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  border: 1px solid rgba(173, 193, 255, 0.14);
+}
+
+.social-btn:hover {
+  transform: translateY(-1px);
+}
+
+.social-btn svg {
+  flex-shrink: 0;
+}
+
+.google-btn {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f1f1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.google-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.github-btn {
+  background: #24292e;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.github-btn:hover {
+  background: #2f363d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
 .connection-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

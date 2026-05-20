@@ -28,6 +28,8 @@ const elements = {
   signInBtn: document.getElementById("signInBtn"),
   signUpBtn: document.getElementById("signUpBtn"),
   signOutBtn: document.getElementById("signOutBtn"),
+  googleLoginBtn: document.getElementById("googleLoginBtn"),
+  githubLoginBtn: document.getElementById("githubLoginBtn"),
   authToggleBtn: document.getElementById("authToggleBtn"),
   authPanel: document.querySelector(".auth-panel"),
   supabaseUrl: document.getElementById("supabaseUrl"),
@@ -121,6 +123,8 @@ function wireEvents() {
   elements.signInBtn.addEventListener("click", signIn);
   elements.signUpBtn.addEventListener("click", signUp);
   elements.signOutBtn.addEventListener("click", signOut);
+  elements.googleLoginBtn.addEventListener("click", signInWithGoogle);
+  elements.githubLoginBtn.addEventListener("click", signInWithGithub);
 
   elements.authToggleBtn.addEventListener("click", () => {
     elements.authPanel.classList.toggle("collapsed");
@@ -400,6 +404,42 @@ async function signOut() {
   const { error } = await supabase.auth.signOut();
   state.loading = false;
   if (error) {
+    state.error = error.message;
+    render();
+  }
+}
+
+async function signInWithGoogle() {
+  state.loading = true;
+  render();
+
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname,
+    },
+  });
+
+  if (error) {
+    state.loading = false;
+    state.error = error.message;
+    render();
+  }
+}
+
+async function signInWithGithub() {
+  state.loading = true;
+  render();
+
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "github",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname,
+    },
+  });
+
+  if (error) {
+    state.loading = false;
     state.error = error.message;
     render();
   }
